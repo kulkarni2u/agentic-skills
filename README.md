@@ -142,6 +142,14 @@ python3 skills/devils-advocate/scripts/devils_advocate.py gate ledger.json     #
 python3 skills/devils-advocate/scripts/devils_advocate.py render ledger.json --out docs/devils-advocate/auth.md
 ```
 
+**Optional NCP integration:** none of these skills require NCP. When running inside an
+[NCP v1.9.7+](https://github.com/kulkarni2u/neural-context-protocol) workspace, subagent
+dispatches (such as `devils-advocate`'s independent critique) can opt in to the standard
+turn loop — `ncp_get_context` at start, `ncp_write_memory` + `ncp_post_turn` (with
+`ack_whisper_ids` and `retrieved_chunk_ids`) at end, and optional `ncp_record_outcome` /
+`ncp_improvement_log`. See
+[`skills/devils-advocate/SKILL.md`](skills/devils-advocate/SKILL.md) for the snippet.
+
 ## Portable Agent Plugin (any compliant client)
 
 Not on Claude Code? [`agent-plugin/`](agent-plugin/) packages these same twelve skills to the

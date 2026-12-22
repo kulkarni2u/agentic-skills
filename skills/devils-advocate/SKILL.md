@@ -73,6 +73,12 @@ and words. Record each as a challenge:
 defend it. When the host can run a subagent, give it only the proposal text, the `decisions`
 list, and the lens file, ask it for challenges in the format above, then merge its list with yours.
 
+**When using NCP (opt-in):** if the host runs [Neural Context Protocol](https://github.com/kulkarni2u/neural-context-protocol)
+(v1.9.7+), wrap the subagent dispatch with the turn loop (skip entirely if NCP is not configured):
+- Start: `ncp_get_context` with `{"agent_id":"nirnaya","role":"nirnaya","task":"<task_slug>","slot":"<slot_slug>","intent":"challenge_proposal"}`.
+- End: `ncp_write_memory` (distilled challenges, `layer:"episodic"`, `src:"tool_result"`, `written_by:"nirnaya"`) and `ncp_post_turn` passing `ack_whisper_ids` (from `pending_whisper_ids`) and `retrieved_chunk_ids` from `ncp_get_context`, plus `result_summary`.
+- Optional: after settling challenges, call `ncp_record_outcome` (with `turn_id` or `chunk_ids`, and `success`). If the server uses the `"full"` tool profile, log policy/procedure fixes via `ncp_improvement_log` (`action:"record_attempt"`).
+
 ## 4. Resolve every challenge
 
 Work highest severity first. Each challenge ends in exactly one status:
